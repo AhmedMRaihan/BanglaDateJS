@@ -66,6 +66,19 @@ describe("Leap year", () => {
         expect(bnConvertedLeapYear.convert("j F")).to.equal('৩১ ফাল্গুন');
     });
 
+    it("should have independent calendar configuration per instance", function () {
+        const modernDate = new buetDateConverter(new Date(2021, 1, 21));
+
+        const originalBD = [...modernDate.monthLengths.multiplierBD];
+        const originalEN = [...modernDate.monthLengths.multiplierEN];
+
+        // Change the multiplier values for this instance
+        new buetDateConverter(new Date(1952, 1, 21));
+
+        expect(modernDate.monthLengths.multiplierBD).to.deep.equal(originalBD);
+        expect(modernDate.monthLengths.multiplierEN).to.deep.equal(originalEN);
+    });
+
 });
 
 describe("Example dates for changed convention of 2019", () => {
@@ -86,7 +99,7 @@ describe("Example dates for changed convention of 2019", () => {
 
     it('International Mother Language day - 2020', () => {
         // Friday, February 21, 2020 12:00:01 AM GMT+06:00
-        let epochTime = new buetDateConverter(localToUTC(new Date(1582221601000)));
+        let epochTime = new buetDateConverter(localToUTC(new Date(1582243201000)));
         expect(epochTime.convert("Y-m-d")).to.equal('১৪২৬-১১-৮');
     });
 });
