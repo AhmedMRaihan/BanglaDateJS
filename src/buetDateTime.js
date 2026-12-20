@@ -10,6 +10,11 @@ Date.prototype.toBuetTime = function() {
 
 function buetDateConverter(inputDate)
 {
+	this.monthLengths = {
+		multiplierEN: [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31],
+		multiplierBD: [31, 31, 31, 31, 31, 31, 30, 30, 30, 30, 29, 30]
+	};
+
 	var d = Object.prototype.toString.call(inputDate) === '[object Date]' ? inputDate : new Date().toBuetTime();
 	this.inputDate = d;
 	
@@ -20,8 +25,8 @@ function buetDateConverter(inputDate)
 	if( d < new Date(2018,3,14) && d > new Date(1970,0,1) ) // Additional code to respect convention before 1426 bengali year
 	{
 		leapYearMonthDays = 31;
-		this.formatConvertList.multiplierBD[5] = 30;
-		this.formatConvertList.multiplierBD[11] = 30;
+		this.monthLengths.multiplierBD[5] = 30;
+		this.monthLengths.multiplierBD[11] = 30;
 	}
 	//*/
 
@@ -29,8 +34,8 @@ function buetDateConverter(inputDate)
 	this.leapYear = ((y % 4 === 0) && (y % 100 !== 0)) || (y % 400 === 0);
 	if(this.leapYear)
 	{
-		this.formatConvertList.multiplierBD[leapYearMonthIndex] = leapYearMonthDays;
-		this.formatConvertList.multiplierEN[1] = 29;
+		this.monthLengths.multiplierBD[leapYearMonthIndex] = leapYearMonthDays;
+		this.monthLengths.multiplierEN[1] = 29;
 	}
 	
 	function daysIntoYear(date){
@@ -38,7 +43,7 @@ function buetDateConverter(inputDate)
 	}
 	this.totalDaysInEN = 0;
 	this.totalDaysInEN = daysIntoYear(this.inputDate);
-	this.firstDayInBD = this.formatConvertList.multiplierEN[0]+this.formatConvertList.multiplierEN[1]+this.formatConvertList.multiplierEN[2]+14;
+	this.firstDayInBD = this.monthLengths.multiplierEN[0]+this.monthLengths.multiplierEN[1]+this.monthLengths.multiplierEN[2]+14;
 	
 	this.prepareDateInstanceFormats();
 }
@@ -74,12 +79,12 @@ buetDateConverter.prototype.prepareDateInstanceFormats = function(){
 
 buetDateConverter.prototype.Fj = function(){
 	var m=0;
-	for(var i=0;i<this.formatConvertList.multiplierBD.length && this.totalDaysInEN>=0;++i)
+	for(var i=0;i<this.monthLengths.multiplierBD.length && this.totalDaysInEN>=0;++i)
 	{
 		m+=1;
-		if(this.formatConvertList.multiplierBD[i] - this.totalDaysInEN > 0)
+		if(this.monthLengths.multiplierBD[i] - this.totalDaysInEN > 0)
 			break;
-		this.totalDaysInEN -= this.formatConvertList.multiplierBD[i];
+		this.totalDaysInEN -= this.monthLengths.multiplierBD[i];
 	}		
 	return {
 		"m": m,
@@ -149,9 +154,6 @@ buetDateConverter.prototype.convert = function(formatString){
 
 buetDateConverter.prototype.formatConvertList = 
 {
-	"multiplierEN" : [31,28,31,30,31,30,31,31,30,31,30,31],
-	"multiplierBD" : [31,31,31,31,31,31,30,30,30,30,29,30],
-	
 	"A" : ["সকাল", "দুপুর", "বিকাল", "সন্ধ্যা", "রাত"],
 	"F" : ["বৈশাখ", "জ্যৈষ্ঠ", "আষাঢ়", "শ্রাবণ", "ভাদ্র", "আশ্বিন", "কার্তিক", "অগ্রহায়ণ", "পৌষ", "মাঘ", "ফাল্গুন", "চৈত্র"],
 	"l" : ["রবিবার", "সোমবার", "মঙ্গলবার", "বুধবার", "বৃহস্পতিবার", "শুক্রবার", "শনিবার"],
