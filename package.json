@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "scripts": {
     "test": "TZ=UTC mocha",
-    "coverage": "c8 npm test"
+    "coverage": "c8 --reporter=html --reporter=text npm test"
   },
   "dependencies": {},
   "devDependencies": {
