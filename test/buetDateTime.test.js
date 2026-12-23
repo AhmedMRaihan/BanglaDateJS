@@ -109,3 +109,19 @@ describe("Example dates for changed convention of 2019", () => {
         expect(epochTime.convert("Y-m-d")).to.equal('১৪২৬-১১-৮');
     });
 });
+
+describe("Year 1425 follows the old convention", () => {
+    const convert = (y, m, d) => new buetDateConverter(new Date(y, m, d, 12)).convert('j F Y');
+
+    it('matches the dates published at the time', () => {
+        expect(convert(2018, 11, 16)).to.equal('২ পৌষ ১৪২৫');
+        expect(convert(2019, 1, 13)).to.equal('১ ফাল্গুন ১৪২৫');
+        expect(convert(2019, 1, 21)).to.equal('৯ ফাল্গুন ১৪২৫');
+    });
+
+    it('ends on 30 Chaitra and hands over to 1426', () => {
+        expect(convert(2019, 2, 15)).to.equal('১ চৈত্র ১৪২৫');
+        expect(convert(2019, 3, 13)).to.equal('৩০ চৈত্র ১৪২৫');
+        expect(convert(2019, 3, 14)).to.equal('১ বৈশাখ ১৪২৬');
+    });
+});
