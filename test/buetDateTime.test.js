@@ -66,6 +66,12 @@ describe("Leap year", () => {
         expect(bnConvertedLeapYear.convert("j F")).to.equal('৩১ ফাল্গুন');
     });
 
+    it("Falgun has 30 days in a common year before 1426", () => {
+        expect(new buetDateConverter(new Date(2017, 2, 14, 12)).convert('j F Y')).to.equal('৩০ ফাল্গুন ১৪২৩');
+        expect(new buetDateConverter(new Date(2017, 2, 15, 12)).convert('j F Y')).to.equal('১ চৈত্র ১৪২৩');
+        expect(new buetDateConverter(new Date(2017, 2, 26, 12)).convert('j F Y')).to.equal('১২ চৈত্র ১৪২৩');
+    });
+
     it("should have independent calendar configuration per instance", function () {
         const modernDate = new buetDateConverter(new Date(2021, 1, 21));
 

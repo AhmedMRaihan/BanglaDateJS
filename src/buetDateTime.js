@@ -26,6 +26,7 @@ function buetDateConverter(inputDate)
 	{
 		leapYearMonthDays = 31;
 		this.monthLengths.multiplierBD[5] = 30;
+		this.monthLengths.multiplierBD[10] = 30;
 		this.monthLengths.multiplierBD[11] = 30;
 	}
 	//*/
