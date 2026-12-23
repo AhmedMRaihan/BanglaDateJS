@@ -66,6 +66,12 @@ describe("Leap year", () => {
         expect(bnConvertedLeapYear.convert("j F")).to.equal('৩১ ফাল্গুন');
     });
 
+    it("Falgun has 30 days in a common year before 1426", () => {
+        expect(new buetDateConverter(new Date(2017, 2, 14, 12)).convert('j F Y')).to.equal('৩০ ফাল্গুন ১৪২৩');
+        expect(new buetDateConverter(new Date(2017, 2, 15, 12)).convert('j F Y')).to.equal('১ চৈত্র ১৪২৩');
+        expect(new buetDateConverter(new Date(2017, 2, 26, 12)).convert('j F Y')).to.equal('১২ চৈত্র ১৪২৩');
+    });
+
     it("should have independent calendar configuration per instance", function () {
         const modernDate = new buetDateConverter(new Date(2021, 1, 21));
 
@@ -101,5 +107,27 @@ describe("Example dates for changed convention of 2019", () => {
         // Friday, February 21, 2020 12:00:01 AM GMT+06:00
         let epochTime = new buetDateConverter(localToUTC(new Date(1582243201000)));
         expect(epochTime.convert("Y-m-d")).to.equal('১৪২৬-১১-৮');
+    });
+});
+
+describe("Year 1425 follows the old convention", () => {
+    const convert = (y, m, d) => new buetDateConverter(new Date(y, m, d, 12)).convert('j F Y');
+
+    it('matches the dates published at the time', () => {
+        expect(convert(2018, 11, 16)).to.equal('২ পৌষ ১৪২৫');
+        expect(convert(2019, 1, 13)).to.equal('১ ফাল্গুন ১৪২৫');
+        expect(convert(2019, 1, 21)).to.equal('৯ ফাল্গুন ১৪২৫');
+    });
+
+    it('gives Ashwin of 1426 its 31st day', () => {
+        expect(convert(2019, 8, 16)).to.equal('১ আশ্বিন ১৪২৬');
+        expect(convert(2019, 9, 16)).to.equal('৩১ আশ্বিন ১৪২৬');
+        expect(convert(2019, 9, 17)).to.equal('১ কার্তিক ১৪২৬');
+    });
+
+    it('ends on 30 Chaitra and hands over to 1426', () => {
+        expect(convert(2019, 2, 15)).to.equal('১ চৈত্র ১৪২৫');
+        expect(convert(2019, 3, 13)).to.equal('৩০ চৈত্র ১৪২৫');
+        expect(convert(2019, 3, 14)).to.equal('১ বৈশাখ ১৪২৬');
     });
 });
