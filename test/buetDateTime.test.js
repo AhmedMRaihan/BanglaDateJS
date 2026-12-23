@@ -119,6 +119,12 @@ describe("Year 1425 follows the old convention", () => {
         expect(convert(2019, 1, 21)).to.equal('৯ ফাল্গুন ১৪২৫');
     });
 
+    it('gives Ashwin of 1426 its 31st day', () => {
+        expect(convert(2019, 8, 16)).to.equal('১ আশ্বিন ১৪২৬');
+        expect(convert(2019, 9, 16)).to.equal('৩১ আশ্বিন ১৪২৬');
+        expect(convert(2019, 9, 17)).to.equal('১ কার্তিক ১৪২৬');
+    });
+
     it('ends on 30 Chaitra and hands over to 1426', () => {
         expect(convert(2019, 2, 15)).to.equal('১ চৈত্র ১৪২৫');
         expect(convert(2019, 3, 13)).to.equal('৩০ চৈত্র ১৪২৫');
